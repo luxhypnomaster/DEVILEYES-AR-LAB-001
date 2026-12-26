@@ -8,7 +8,7 @@ root="$(cd "$(dirname "$0")/.." && pwd)"
 rm -rf "$root/android/app/build/godotAssets"
 mkdir -p "$root/android/app/build/godotAssets" "$root/build"
 "$GODOT" --headless --path "$root/godot" --editor --import 2>&1 | tee "$root/build/godot-import.log"
-if rg -q 'SCRIPT ERROR:|Failed to load script' "$root/build/godot-import.log"; then
+if grep -Eq 'SCRIPT ERROR:|Failed to load script' "$root/build/godot-import.log"; then
     exit 1
 fi
 "$GODOT" --headless --path "$root/godot" --export-pack Android "$root/build/godot-assets.zip"

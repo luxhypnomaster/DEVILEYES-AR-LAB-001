@@ -13,20 +13,20 @@ timeout 50 adb shell am start -W -n "$activity"
 ready=false
 for attempt in $(seq 1 36); do
     adb logcat -d > build/android-logcat.log
-    if rg -q 'AR_LAB_READY android=true plugin=true' build/android-logcat.log && adb shell pidof "$package" >/dev/null; then
+    if grep -q 'AR_LAB_READY android=true plugin=true' build/android-logcat.log && adb shell pidof "$package" >/dev/null; then
         ready=true
         break
     fi
     sleep 2
 done
 if [[ "$ready" != true ]]; then
-    rg -i 'FATAL|AndroidRuntime|Godot|Fatal signal' build/android-logcat.log | tail -65 || true
+    grep -Ei 'FATAL|AndroidRuntime|Godot|Fatal signal' build/android-logcat.log | tail -65 || true
     exit 1
 fi
 sleep 5
 adb shell pidof "$package"
 adb logcat -b crash -d > build/android-crashes.log
-if rg -q "$package" build/android-crashes.log; then
+if grep -q "$package" build/android-crashes.log; then
     cat build/android-crashes.log
     exit 1
 fi
