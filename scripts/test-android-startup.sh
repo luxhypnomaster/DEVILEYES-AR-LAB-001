@@ -2,7 +2,7 @@
 set -euo pipefail
 apk="${1:?APK required}"
 package=io.github.devileyes.arlab
-activity="$package/org.godotengine.godot.GodotActivity"
+activity="$package/.LabActivity"
 mkdir -p build
 trap 'adb logcat -d > build/android-logcat.log || true; adb exec-out screencap -p > build/android-startup.png || true' EXIT
 echo "Installing $apk"
