@@ -1,0 +1,28 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: d0e30d4d05008cf6f4ffa5617fa7e511f274418d0450f3856392429822637647
+Signer #1 certificate SHA-1 digest: fafceffdecaf9a822aba4c43b4fc4d7b011d303a
+Signer #1 certificate MD5 digest: ea2cddb7bcb3f35b29330eb3ca4845a7
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: f04d8eedd69b098bdc0a45c9c5c6a97a021aeb8da859287e14daa4d66eb5c3b1
+Signer #1 public key SHA-1 digest: 600fbfcb218a8243968352dc55458bba3ea652a3
+Signer #1 public key MD5 digest: 946ad702b2bcd5544cad2fda56c2ca9b
+package: name='io.github.devileyes.arlab' versionCode='1' versionName='1.0.0-lab' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'26'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.CAMERA'
+launchable-activity: name='org.godotengine.godot.GodotActivity'  label='' icon=''
+native-code: 'arm64-v8a'
+Godot packed scene, OpenCV, calibration plugin, attribution, and APK ZIP CRC verified
+Selected OpenCV C++ runtime matched 139/139 libc++ symbol imports from Godot in ELF inspection
+Portable calibration AAR validated
+DEVILEYES-AR-LAB-001-debug.apk 86969580 30544d15df69d4bb56152dd7c4a61c0c8ee87888fce2cc68738c1b4e776e80bb
+DEVILEYES-Calibration.aar 46824 e5f7b8f65d4b5bb7cfbd093d56f0a7f5f7e78e35b4736fddafd591044f687a1a

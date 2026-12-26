@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DEVILEYES Calibration Profile v1",
+  "type": "object",
+  "required": ["schema_version", "profile_id", "capture_config", "groups"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "profile_id": {"type": "string", "minLength": 1},
+    "parent_profile_id": {"type": ["string", "null"]},
+    "status": {"enum": ["baseline", "candidate", "accepted"]},
+    "capture_config": {
+      "type": "object",
+      "required": ["device_model", "camera_id", "width", "height", "rotation_cw_deg", "zoom", "focus_mode", "stabilization", "vendor_distortion"],
+      "properties": {
+        "device_model": {"type": "string"},
+        "camera_id": {"type": "string"},
+        "physical_id": {"type": "string"},
+        "width": {"type": "integer", "minimum": 100, "maximum": 4096},
+        "height": {"type": "integer", "minimum": 100, "maximum": 4096},
+        "rotation_cw_deg": {"enum": [0, 90, 180, 270]},
+        "zoom": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "groups": {
+      "type": "object",
+      "required": ["optics"],
+      "properties": {
+        "optics": {
+          "type": "object",
+          "required": ["width", "height", "fx", "fy", "cx", "cy", "distortion"],
+          "properties": {
+            "width": {"type": "integer", "minimum": 100, "maximum": 4096},
+            "height": {"type": "integer", "minimum": 100, "maximum": 4096},
+            "fx": {"type": "number", "exclusiveMinimum": 0},
+            "fy": {"type": "number", "exclusiveMinimum": 0},
+            "cx": {"type": "number"},
+            "cy": {"type": "number"},
+            "distortion": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"type": "number", "minimum": -1.5, "maximum": 1.5}}
+          }
+        },
+        "observer": {"type": "object"},
+        "spatial": {"type": "object"},
+        "projection": {"type": "object"},
+        "adapter_motion": {"type": "object"}
+      }
+    },
+    "quality": {"type": "object"},
+    "provenance": {"type": "object"}
+  }
+}

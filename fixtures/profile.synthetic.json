@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "app_version": "1.0.0-lab",
+  "adapter_version": "android-game-rotation-vector/v1",
+  "profile_id": "synthetic-001",
+  "parent_profile_id": null,
+  "status": "candidate",
+  "units": {"length":"m", "angle":"rad", "image":"px", "timestamp":"ns_decimal_string"},
+  "coordinate_convention": "world Y-up; OpenCV camera X-right Y-down Z-forward; quaternion XYZW",
+  "device_model": "Synthetic example — not a phone measurement",
+  "camera_id": "0",
+  "capture_config": {
+    "device_model": "Synthetic example — not a phone measurement",
+    "camera_id": "0", "width": 480, "height": 640, "rotation_cw_deg": 90, "zoom": 1,
+    "focus_mode": 4, "stabilization": "requested_off", "vendor_distortion": "requested_off"
+  },
+  "groups": {
+    "optics": {"width": 480, "height": 640, "fx": 550, "fy": 546, "cx": 235, "cy": 327, "distortion": [0.045, -0.012, 0, 0, 0]},
+    "observer": {"source": "synthetic", "valid": false, "optical_height_m": null},
+    "spatial": {"hex_width_m": 1.0, "source": "default", "portable": false},
+    "projection": {"rectified_K":{"width": 480, "height": 640, "fx": 550, "fy": 550, "cx": 240, "cy": 320, "distortion": [0,0,0,0,0]}},
+    "adapter_motion": {"accepted": false, "reason": "No real sensor data"}
+  },
+  "quality": {"synthetic": true},
+  "provenance": {"optics": {"source": "synthetic", "valid": true}}
+}

@@ -1,0 +1,86 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.7/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+> Task :calibration:preBuild UP-TO-DATE
+> Task :calibration:preDebugBuild UP-TO-DATE
+> Task :calibration:mergeDebugJniLibFolders UP-TO-DATE
+> Task :calibration:mergeDebugNativeLibs NO-SOURCE
+> Task :calibration:stripDebugDebugSymbols NO-SOURCE
+> Task :calibration:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :calibration:generateDebugResValues UP-TO-DATE
+> Task :calibration:generateDebugResources UP-TO-DATE
+> Task :calibration:packageDebugResources UP-TO-DATE
+> Task :calibration:parseDebugLocalResources UP-TO-DATE
+> Task :calibration:generateDebugRFile UP-TO-DATE
+> Task :calibration:extractDebugAnnotations
+> Task :calibration:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :calibration:javaPreCompileDebug UP-TO-DATE
+> Task :calibration:compileDebugJavaWithJavac UP-TO-DATE
+> Task :calibration:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :calibration:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :calibration:mergeDebugShaders UP-TO-DATE
+> Task :calibration:compileDebugShaders NO-SOURCE
+> Task :calibration:generateDebugAssets UP-TO-DATE
+> Task :calibration:packageDebugAssets UP-TO-DATE
+> Task :calibration:prepareDebugArtProfile UP-TO-DATE
+> Task :calibration:prepareLintJarForPublish UP-TO-DATE
+> Task :calibration:processDebugManifest UP-TO-DATE
+> Task :calibration:processDebugJavaRes NO-SOURCE
+> Task :calibration:mergeDebugJavaResource UP-TO-DATE
+> Task :calibration:syncDebugLibJars
+> Task :calibration:writeDebugAarMetadata UP-TO-DATE
+> Task :calibration:bundleDebugLocalLintAar
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :calibration:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :calibration:compileDebugLibraryResources UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :calibration:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :calibration:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :calibration:createFullJarDebug
+> Task :calibration:writeDebugLintModelMetadata UP-TO-DATE
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :calibration:extractProguardFiles UP-TO-DATE
+> Task :calibration:generateDebugLintModel
+> Task :app:generateDebugLintReportModel
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:generateDebugUnitTestLintModel
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :calibration:preDebugAndroidTestBuild UP-TO-DATE
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :calibration:generateDebugAndroidTestResValues UP-TO-DATE
+> Task :calibration:generateDebugAndroidTestLintModel
+> Task :calibration:preDebugUnitTestBuild UP-TO-DATE
+> Task :calibration:generateDebugUnitTestLintModel
+> Task :calibration:lintAnalyzeDebugUnitTest
+> Task :calibration:generateDebugLintReportModel
+> Task :calibration:lintAnalyzeDebugAndroidTest
+> Task :calibration:lintAnalyzeDebug
+> Task :calibration:lintReportDebug
+> Task :calibration:lintDebug
+> Task :app:lintAnalyzeDebug
+
+> Task :app:lintReportDebug
+Wrote HTML report to file:///workspace/DEVILEYES-AR-LAB-001/android/app/build/reports/lint-results-debug.html
+
+> Task :app:lintDebug
+
+BUILD SUCCESSFUL in 35s
+64 actionable tasks: 21 executed, 43 up-to-date

@@ -1,0 +1,13 @@
+PASS held-out calibration accepted
+PASS synthetic focal lengths within 6%
+Held-out px baseline/candidate: {"p95_px":0.2692967275670886,"rms_px":0.17605500644120065,"corners":28,"median_px":0.16444698936507884} -> {"p95_px":0.09127339777297305,"rms_px":0.04096692480919204,"corners":28,"median_px":0.03160634672231927}
+PASS insufficient set rejected
+PASS cancellation
+Synthetic pose: {"valid":true,"center_m":[0.08999964527969664,1.549999933124349,2.200000325567206],"w2c_rotation":[0.9999999999999903,7.272165090092061E-8,1.1665768691703909E-7,-7.004576251928952E-9,-0.820559415606968,0.5715612350910015,1.3728944000949306E-7,-0.5715612350909969,-0.8205594156069597],"used_ids":[4,2],"height_m":1.549999933124349,"projected_raw":[202.02679443359375,321.35894775390625,232.00291442871094,321.35986328125,231.86257934570312,338.8976135253906,200.48231506347656,338.89971923828125,294.1534118652344,268.3326721191406,331.2046813964844,268.2835998535156,327.6030578613281,299.4947204589844,291.9420471191406,299.51617431640625],"gravity_dot":null,"quality":{"p95_px":0,"rms_px":0,"corners":8,"median_px":0}}
+PASS known nonplanar measured map pose
+PASS recover centre with tvec inversion
+PASS recover orientation within .01 deg
+PASS unknown/unconnected markers rejected
+PASS floor agrees with gravity
+PASS opposite gravity rejected
+PASS single floor tag gives metric height

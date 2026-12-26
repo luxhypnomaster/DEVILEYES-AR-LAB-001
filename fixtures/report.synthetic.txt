@@ -1,0 +1,7 @@
+DEVILEYES AR LAB 001 — синтетический прогон, не измерения смартфона
+OpenCV Java solver (desktop OpenPnP 4.9), seeded noise and one displaced corner
+Контроль: 28 пригодных углов из независимой серии
+Baseline median / RMS / p95: 0.164447 / 0.176055 / 0.269297 px
+Candidate median / RMS / p95: 0.031606 / 0.040967 / 0.091273 px
+Центр камеры: (0.09, 1.55, 2.20) м в синтетической карте
+Допуски реального помещения и смартфона не установлены
