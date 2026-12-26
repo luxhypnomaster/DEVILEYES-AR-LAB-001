@@ -20,7 +20,11 @@ android {
     }
     sourceSets.main.assets.srcDir layout.buildDirectory.dir('godotAssets')
     packaging { jniLibs { pickFirsts += ['**/libc++_shared.so'] } }
-    androidResources { noCompress += ['pck'] }
+    androidResources {
+        noCompress += ['pck']
+        // Godot remaps the exported scenes into assets/.godot.
+        ignoreAssetsPattern = '!.git:!.svn:!.ds_store:!*~'
+    }
     // Embedded assets do not invoke Godot's bundled OBB downloader.
     lint { disable 'NotificationPermission' }
 
