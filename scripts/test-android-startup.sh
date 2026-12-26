@@ -5,9 +5,11 @@ package=io.github.devileyes.arlab
 activity="$package/org.godotengine.godot.GodotActivity"
 mkdir -p build
 trap 'adb logcat -d > build/android-logcat.log || true; adb exec-out screencap -p > build/android-startup.png || true' EXIT
-adb install -r "$apk"
+echo "Installing $apk"
+timeout 110 adb install --no-streaming -r "$apk"
 adb logcat -c
-adb shell am start -W -n "$activity"
+echo "Launching $activity"
+timeout 50 adb shell am start -W -n "$activity"
 ready=false
 for attempt in $(seq 1 36); do
     adb logcat -d > build/android-logcat.log

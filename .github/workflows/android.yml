@@ -47,12 +47,15 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Launch laboratory on Android
+        timeout-minutes: 9
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: 35
+          emulator-boot-timeout: 300
+          disable-animations: true
           arch: x86_64
           target: google_apis
-          emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim
+          emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim -camera-back none
           script: bash scripts/test-android-startup.sh build/emulator.apk
       - uses: actions/upload-artifact@v4
         if: always()
