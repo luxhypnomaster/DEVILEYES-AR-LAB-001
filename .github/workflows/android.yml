@@ -67,7 +67,7 @@ jobs:
           disable-animations: true
           arch: x86_64
           target: google_apis
-          emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim -camera-back none
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -memory 3072 -no-snapshot -noaudio -no-boot-anim -camera-back none
           script: bash scripts/test-android-startup.sh build/emulator.apk
       - uses: actions/upload-artifact@v4
         if: always()
