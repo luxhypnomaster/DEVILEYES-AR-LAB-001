@@ -20,7 +20,11 @@ android {
     }
     sourceSets.main.assets.srcDir layout.buildDirectory.dir('godotAssets')
     packaging { jniLibs { pickFirsts += ['**/libc++_shared.so'] } }
-    androidResources { noCompress += ['pck'] }
+    androidResources {
+        noCompress += ['pck']
+        // Godot remaps the exported scenes into assets/.godot.
+        ignoreAssetsPattern = '!.git:!.svn:!.ds_store:!*~'
+    }
     // Embedded assets do not invoke Godot's bundled OBB downloader.
     lint { disable 'NotificationPermission' }
 
@@ -28,5 +32,6 @@ android {
 dependencies {
     implementation 'org.opencv:opencv:4.11.0'
     implementation 'org.godotengine:godot:4.3.0.stable'
+    implementation 'androidx.fragment:fragment:1.7.1'
     implementation project(':calibration')
 }

@@ -67,6 +67,7 @@ func _ready() -> void:
 	_build_ui()
 	_select_tab("Автокалибровка")
 	_show_state()
+	print("AR_LAB_READY android=%s plugin=%s" % [OS.has_feature("android"), plugin != null])
 
 func _make_scene() -> void:
 	view = SubViewport.new()

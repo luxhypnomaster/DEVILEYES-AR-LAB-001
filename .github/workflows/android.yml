@@ -1,0 +1,88 @@
+name: Android CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17.0.13+11'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-34 build-tools;34.0.0 platform-tools'
+      - name: Install Godot 4.3
+        run: |
+          curl -fLsS --retry 3 https://github.com/godotengine/godot-builds/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          echo "GODOT=$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64" >> "$GITHUB_ENV"
+      - name: Desktop and native solver regression
+        run: |
+          mkdir -p build
+          scripts/test-desktop.sh | tee build/godot-regression.log
+          curl -fLsS https://repo.maven.apache.org/maven2/org/openpnp/opencv/4.9.0-0/opencv-4.9.0-0.jar -o "$RUNNER_TEMP/opencv.jar"
+          curl -fLsS https://repo.maven.apache.org/maven2/org/json/json/20240303/json-20240303.jar -o "$RUNNER_TEMP/json.jar"
+          OPENCV_DESKTOP_JAR="$RUNNER_TEMP/opencv.jar" JSON_JAR="$RUNNER_TEMP/json.jar" scripts/test-native-desktop.sh | tee build/native-regression.log
+      - name: Build ARM64 APK and emulator APK
+        run: |
+          scripts/build-android.sh
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose build/DEVILEYES-AR-LAB-001-debug.apk
+          gradle --no-daemon -p android :app:lintDebug :calibration:lintDebug
+          gradle --no-daemon -p android -ParLabAbi=x86_64 :app:assembleDebug
+          cp android/app/build/outputs/apk/debug/app-debug.apk build/emulator.apk
+      - name: Free space for emulator userdata
+        run: |
+          sudo python3 - <<'PYTHON'
+          import shutil
+          from pathlib import Path
+          for directory in ("/usr/share/dotnet", "/opt/ghc", "/usr/local/lib/android/sdk/ndk",
+                            "/usr/local/lib/android/sdk/system-images"):
+              if Path(directory).is_dir():
+                  shutil.rmtree(directory)
+          PYTHON
+          df -h "$HOME"
+          test "$(df --output=avail -k "$HOME" | tail -1)" -ge 9500000
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Launch laboratory on Android
+        timeout-minutes: 9
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          emulator-boot-timeout: 300
+          disable-animations: true
+          arch: x86_64
+          target: google_apis
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -memory 3072 -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: bash scripts/test-android-startup.sh build/emulator.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-test-evidence
+          path: |
+            build/*.log
+            build/android-startup.png
+            android/app/build/reports/lint-results-debug.xml
+            android/calibration/build/reports/lint-results-debug.xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DEVILEYES-AR-LAB-001-ARM64
+          path: |
+            build/DEVILEYES-AR-LAB-001-debug.apk
+            build/DEVILEYES-Calibration.aar
+            build/SHA256SUMS
+          if-no-files-found: error
