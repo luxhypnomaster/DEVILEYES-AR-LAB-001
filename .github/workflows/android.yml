@@ -41,6 +41,18 @@ jobs:
           gradle --no-daemon -p android :app:lintDebug :calibration:lintDebug
           gradle --no-daemon -p android -ParLabAbi=x86_64 :app:assembleDebug
           cp android/app/build/outputs/apk/debug/app-debug.apk build/emulator.apk
+      - name: Free space for emulator userdata
+        run: |
+          sudo python3 - <<'PYTHON'
+          import shutil
+          from pathlib import Path
+          for directory in ("/usr/share/dotnet", "/opt/ghc", "/usr/local/lib/android/sdk/ndk",
+                            "/usr/local/lib/android/sdk/system-images"):
+              if Path(directory).is_dir():
+                  shutil.rmtree(directory)
+          PYTHON
+          df -h "$HOME"
+          test "$(df --output=avail -k "$HOME" | tail -1)" -ge 9500000
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
