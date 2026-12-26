@@ -1,0 +1,44 @@
+flowchart TB
+    subgraph HW["Физические устройства смартфона"]
+        CAM["Задняя камера (Camera2)\nYUV_420_888 ~640x480"]
+        GRV["Sensor.TYPE_GAME_ROTATION_VECTOR\nSENSOR_DELAY_GAME (~50 Гц)"]
+        GRAV["Sensor.TYPE_GRAVITY\n(без буфера и timestamp)"]
+    end
+
+    subgraph AND["Android-плагин DevileyesCalibration (Java)"]
+        CP["CameraProvider.java\nImageReader(3), throttle >=76 мс (~10 fps)\npack() YUV->I420"]
+        ROT["CalibrationPlugin.image()\nI420->BGR, rotate, BGR->Gray"]
+        DET["ArucoDetector (OpenCV 4.11)\nDICT_4X4_50, ID 0..8, SUBPIX\n(stateless, без трекинга)"]
+        SYNC["ArrayDeque(160) + SLERP\n(окно <=90 мс, REALTIME)"]
+        POSE["CalibrationMath.pose()\nIPPE / EPNP+RANSAC / SQPNP + LM\nпо статической JSON-карте"]
+        REMAP["Imgproc.remap (если есть K)\nJPEG q=75 -> Base64 -> JSON"]
+        OPT["solveWorker\nCalibrationMath.optimize()\ncalibrateCamera (fx,fy,cx,cy,k1,k2)"]
+        SAF["ioWorker\nAndroid SAF (до 8 МиБ)"]
+    end
+
+    subgraph GD["Godot 4.3 (GDScript)"]
+        LAB["scenes/lab.gd\nопрос take_frame() в _process()\nBase64 -> JPEG -> ImageTexture"]
+        UI["lab.gd UI + finder.gd\n4 режима, ручной сбор train/val"]
+        SB["SpatialBinding.gd\nKEEP_HEIGHT, vFOV, units_per_m\nCamera3D.global_transform"]
+        PROF["CalibrationProfile.gd\nuser://arlab_profiles/*.json\n(active / candidate / baseline + .bak)"]
+        LOG["ExperimentLog.gd\nJSONL/CSV (<=1450 строк, <=6 МиБ)"]
+        MOT["MotionEvaluator.gd\n(в отдельном Thread)\nсдвиг +/-160 мс (шаг 40 мс), оси"]
+        AL["CalibrationAdapterLink\n(контракт чтения, не подключён к D_037)"]
+    end
+
+    CAM --> CP --> ROT --> DET --> POSE
+    GRV --> SYNC --> POSE
+    GRAV -. "volatile float[]" .-> POSE
+    DET --> REMAP
+    POSE --> REMAP
+    REMAP -->|"JNI JSON String\n(1 слот latest)"| LAB
+    LAB -->|"optimize(train/val JSON)"| OPT
+    OPT -->|"take_result()"| LAB
+    LAB --> UI
+    LAB --> SB
+    LAB <--> PROF
+    LAB --> LOG
+    LOG -->|"ручной запуск"| MOT
+    MOT -->|"candidate.adapter_motion"| PROF
+    LAB <-->|"export/import"| SAF
+    AL -. "интерфейс будущей интеграции с D_037" .-> SB
