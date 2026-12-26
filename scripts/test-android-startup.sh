@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -euo pipefail
+apk="${1:?APK required}"
+package=io.github.devileyes.arlab
+activity="$package/org.godotengine.godot.GodotActivity"
+mkdir -p build
+trap 'adb logcat -d > build/android-logcat.log || true; adb exec-out screencap -p > build/android-startup.png || true' EXIT
+adb install -r "$apk"
+adb logcat -c
+adb shell am start -W -n "$activity"
+ready=false
+for attempt in $(seq 1 36); do
+    adb logcat -d > build/android-logcat.log
+    if rg -q 'AR_LAB_READY android=true plugin=true' build/android-logcat.log && adb shell pidof "$package" >/dev/null; then
+        ready=true
+        break
+    fi
+    sleep 2
+done
+if [[ "$ready" != true ]]; then
+    rg -i 'FATAL|AndroidRuntime|Godot|Fatal signal' build/android-logcat.log | tail -65 || true
+    exit 1
+fi
+sleep 5
+adb shell pidof "$package"
+adb logcat -b crash -d > build/android-crashes.log
+if rg -q "$package" build/android-crashes.log; then
+    cat build/android-crashes.log
+    exit 1
+fi
+echo 'PASS: laboratory scene ready, Godot Android plugin registered, process remained alive'
